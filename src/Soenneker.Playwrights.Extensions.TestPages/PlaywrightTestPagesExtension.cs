@@ -46,7 +46,7 @@ public static class PlaywrightTestPagesExtension
         if (route == "/")
             return baseUrl.TrimEnd('/');
 
-        return $"{baseUrl.TrimEnd('/')}/{route.TrimStart('/')}";
+        return string.Concat(baseUrl.AsSpan().TrimEnd('/'), "/", route.AsSpan().TrimStart('/'));
     }
 
     /// <summary>
